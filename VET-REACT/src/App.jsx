@@ -1,4 +1,68 @@
+import { useState, useEffect } from "react";
 function App() {
+  const [name, setName] = useState("");
+  const [email,setEmail] = useState("");
+  const [department, setDepartment] =useState("");
+  const [age, setAge] =useState("");
+  const [students, setStudent] =useState([]);
+  const [editIndex, setEditIndex] =useState(null);
+  useEffect(() => {
+    const saveStudents =
+    JSON.parse(
+      localStorage.getItem("students")
+    ) || [];
+    setStudent(saveStudents);
+  }, []);
+  const handleSubmit = () => {
+    if (
+      name === "" ||
+      email === "" ||
+      department === "" ||
+      age === "" ||
+    ) {
+      alert("please fill all fields");
+      return;
+    }
+    const student = {
+      name,
+      email,
+      department,
+      age
+    };
+    if( editIndex !== null) {
+      const UpdatedStudents = [...students];
+      updatedStudents[editIndex] = student;
+      setStudents(updatedStudents);
+      localStorage.setItem(
+        "student",
+        JSON.stringify(updatedStudents)
+      );
+      setEditIndex(null);
+    }
+    else {
+      const updatedStudents = [
+        ...students,
+        student
+      ];
+      setStudent(updatedStudents);
+      localStorage.setItem(
+        "students",
+        JSON.stringify(updatedStudents)
+      );
+    }
+    setName("");
+    setEmail("");
+    setDepartment("");
+    setAge("");
+  };
+  const handleEdit = (index) => {
+    const student = students[index];
+    setName(student.name);
+    setEmail(student.email);
+    setDepartment(student.department);
+    setAge(student.age);
+    setEditIndex(index);
+  };
   return(
     <div
     style={{
